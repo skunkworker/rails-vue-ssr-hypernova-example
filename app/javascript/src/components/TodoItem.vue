@@ -6,16 +6,8 @@
 </template>
 
 <script>
-import Vue from 'vue';
-
-import VueTimeago from 'vue-timeago'
-Vue.use(VueTimeago, {
-  name: "timeago",
-  locale: "en"
-})
-
-export default Vue.extend({
-  name: "todo-item",
+export default {
+  name: 'todo-item',
   props: {
     name: {
       type: String
@@ -24,7 +16,7 @@ export default Vue.extend({
       type: String
     }
   }
-});
+}
 </script>
 
 <style scoped>

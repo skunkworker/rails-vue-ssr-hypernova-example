@@ -1,40 +1,19 @@
 {
-  "name": "hypernova-server-vue",
+  "name": "vue-ssr-server",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
   "license": "MIT",
+  "type": "module",
   "scripts": {
-    "build": "webpack --mode production",
-    "dev": "webpack --watch --mode development",
+    "build": "vite build",
+    "dev": "NODE_ENV=development vite build --watch",
     "start": "node dist/server.js"
   },
   "dependencies": {
-    "css-loader": "^3.4.0",
-    "express": "^4.17.1",
-    "hypernova": "^2.5.0",
-    "hypernova-vue": "^3.0.4",
-    "sass-loader": "^8.0.0",
-    "vue": "^2.6.8",
-    "vue-server-renderer": "^2.6.11",
-    "vue-style-loader": "^4.1.2"
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.7.7",
-    "@babel/plugin-proposal-object-rest-spread": "^7.7.7",
-    "@babel/plugin-transform-object-assign": "^7.7.4",
-    "@babel/preset-env": "^7.7.7",
-    "babel-loader": "^8.0.6",
-    "babel-preset-airbnb": "^4.4.0",
-    "eslint": "^6.8.0",
-    "eslint-config-standard": "^14.1.0",
-    "eslint-plugin-import": "^2.19.1",
-    "eslint-plugin-node": "^11.0.0",
-    "eslint-plugin-promise": "^4.2.1",
-    "eslint-plugin-standard": "^4.0.1",
-    "nodemon-webpack-plugin": "^4.2.2",
-    "vue-loader": "^15.8.3",
-    "vue-template-compiler": "^2.6.8",
-    "webpack": "^4.41.5",
-    "webpack-cli": "^3.3.10"
+    "@vitejs/plugin-vue": "^6.1.0",
+    "vite": "^8.4.0"
   }
 }
