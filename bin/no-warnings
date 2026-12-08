@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs a command and fails if its output has a warning, so CI catches new warnings.
+# Usage: bin/no-warnings <command> [args...]
+set -o pipefail
+
+log=$(mktemp)
+"$@" 2>&1 | tee "$log" || exit
+
+if grep -iE 'warn|deprecat' "$log" > /dev/null; then
+  echo "::error::Warnings found in the output of: $*"
+  exit 1
+fi

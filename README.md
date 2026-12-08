@@ -28,8 +28,20 @@ Then go to [localhost:3000](http://localhost:3000).
 The SSR server has no browser code.
 The page is static HTML. Vue does not run in the browser.
 
-In development, `yarn dev` rebuilds the server when a file changes, then restarts it.
-For production, run `yarn build`, then `NODE_ENV=production yarn start`.
+In development, `npm run dev` rebuilds the server when a file changes, then restarts it.
+For production, run `npm run build`, then `NODE_ENV=production npm start`.
+
+## CI
+
+`.github/workflows/ci.yml` runs on each pull request and on each push to `master`:
+
+* `bin/bundler-audit` and `npm audit` look for known security problems in the gems and node packages.
+* The tests run against a real SSR server. `test/integration/landing_test.rb` renders the home page through it.
+* `bin/no-warnings` fails a step if its output has a warning. This includes npm, Vite, Rails and Ruby deprecation warnings, and the SSR server log.
+
+Run `bin/ci` for the same audits, build, and tests on your computer.
+`bin/with-ssr-server` starts the SSR server for the tests, unless `bin/dev` already runs it.
+With `bin/rails test` alone, the landing page test skips if the SSR server is not running.
 
 ## Add a component
 

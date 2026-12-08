@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Runs a command while the SSR server is up. Starts the built server (ssr-server/dist)
+# only if no server is running yet, so it also works while bin/dev runs.
+# Usage: bin/with-ssr-server <command> [args...]
+set -o pipefail
+cd "$(dirname "$0")/.."
+
+health=http://127.0.0.1:3030/health
+log=log/ssr-server.log
+
+if ! curl -sf "$health" > /dev/null; then
+  # Development mode, so Vue prints its warnings to the log.
+  NODE_ENV=development node ssr-server/dist/server.js > "$log" 2>&1 &
+  server=$!
+  trap 'kill $server' EXIT
+
+  curl -sf --retry 30 --retry-delay 1 --retry-connrefused "$health" > /dev/null || { cat "$log"; exit 1; }
+fi
+
+"$@"

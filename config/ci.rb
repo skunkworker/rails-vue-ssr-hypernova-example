@@ -3,7 +3,10 @@
 CI.run do
   step "Setup", "bin/setup --skip-server"
 
-  step "Tests: Rails", "bin/rails test"
+  step "Security: Gem audit", "bin/bundler-audit check --update"
+  step "Security: npm audit", "npm audit --prefix ssr-server"
+  step "Build: SSR server", "npm run build --prefix ssr-server"
+  step "Tests: Rails", "bin/with-ssr-server bin/rails test"
   step "Tests: Seeds", "env RAILS_ENV=test bin/rails db:seed:replant"
 
   # Optional: Run system tests

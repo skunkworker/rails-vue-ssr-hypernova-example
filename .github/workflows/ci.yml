@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ master ]
+
+jobs:
+  scan_ruby:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Scan gems for known security problems
+        run: bin/bundler-audit check --update
+
+  scan_js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Scan node packages for known security problems
+        run: npm audit --prefix ssr-server
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+      # Ruby hides deprecation warnings by default. Show them so bin/no-warnings sees them.
+      RUBYOPT: -W:deprecated
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: ssr-server/package-lock.json
+
+      - name: Install node packages
+        run: bin/no-warnings npm ci --prefix ssr-server
+
+      - name: Build the SSR server
+        run: bin/no-warnings npm run build --prefix ssr-server
+
+      - name: Run tests with the SSR server
+        run: bin/with-ssr-server bin/no-warnings bin/rails db:test:prepare test
+
+      - name: Check the SSR server log for warnings
+        if: always()
+        run: bin/no-warnings cat log/ssr-server.log
