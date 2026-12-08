@@ -1,7 +1,7 @@
 module VueSSRHelper
 
   def ssr_server_url
-    url = "http://0.0.0.0:3030/batch"
+    "http://127.0.0.1:3030/batch"
   end
 
   def render_single(component_name, data_hash)
@@ -20,7 +20,7 @@ module VueSSRHelper
   end
 
   def render_many(component_name, payloads=[])
-    # hypernova has an odd payload format, so we need to make the keys to the hash
+    # The SSR server keeps hypernova's batch format, so the keys of the hash are indexes:
     # 0: {}, 1: {}, 2: {} # etc
 
     body_h = {}

@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
-  root to: "landing#index"
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  root "landing#index"
 end
