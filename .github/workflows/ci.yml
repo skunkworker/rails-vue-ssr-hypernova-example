@@ -67,4 +67,4 @@ jobs:
 
       - name: Check the SSR server log for warnings
         if: always()
-        run: bin/no-warnings --file log/ssr-server.log
+        run: bin/no-warnings cat log/ssr-server.log

@@ -14,11 +14,7 @@ if ! curl -sf "$health" > /dev/null; then
   server=$!
   trap 'kill $server' EXIT
 
-  for _ in $(seq 1 50); do
-    curl -sf "$health" > /dev/null && break
-    sleep 0.2
-  done
-  curl -sf "$health" > /dev/null || { cat "$log"; exit 1; }
+  curl -sf --retry 30 --retry-delay 1 --retry-connrefused "$health" > /dev/null || { cat "$log"; exit 1; }
 fi
 
 "$@"
