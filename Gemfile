@@ -12,5 +12,6 @@ gem "active_model_serializers", "~> 0.10"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 group :development, :test do
+  gem "bundler-audit"
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 end
